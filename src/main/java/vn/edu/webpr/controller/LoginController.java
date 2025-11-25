@@ -42,7 +42,15 @@ public class LoginController extends jakarta.servlet.http.HttpServlet {
                 cookie.setPath(req.getContextPath());
                 resp.addCookie(cookie);
             }
-            resp.sendRedirect(req.getContextPath() + "/waiting");
+            // redirect based on roleid
+            String redirect = "/";
+            switch (user.getRoleid()) {
+                case 1: redirect = "/user/home"; break;
+                case 2: redirect = "/manager/home"; break;
+                case 3: redirect = "/admin/home"; break;
+                default: redirect = "/waiting"; break;
+            }
+            resp.sendRedirect(req.getContextPath() + redirect);
         } else {
             req.setAttribute("alert", "Tài khoản hoặc mật khẩu không đúng");
             req.getRequestDispatcher("/views/login.jsp").forward(req, resp);
